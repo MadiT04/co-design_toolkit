@@ -1,0 +1,34 @@
+{% extends "toolkit/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My account" %} · Co-Design Toolkit{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{% translate "My account" %}</h1>
+
+<div class="account-layout">
+  <nav class="card side-nav">
+    <a class="side-link active" href="{% url 'account' %}">👥 {% translate "Residents" %}</a>
+    <span class="side-link disabled" title="{% translate 'Coming soon' %}">🕓 {% translate "Previous sessions" %}</span>
+  </nav>
+
+  <section class="card">
+    {% if residents %}
+      <form method="post" action="{% url 'start_session' %}" class="row">
+        {% csrf_token %}
+        <label class="grow">
+          <span class="label">{% translate "Select a resident to start a new session" %}</span>
+          <select name="resident" required>
+            <option value="" disabled selected>{% translate "Choose a resident…" %}</option>
+            {% for r in residents %}
+              <option value="{{ r.pk }}">{{ r.display_name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="btn btn-primary">{% translate "Start session" %}</button>
+      </form>
+    {% else %}
+      <p class="muted">{% translate "No residents yet. Add one in the admin panel." %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

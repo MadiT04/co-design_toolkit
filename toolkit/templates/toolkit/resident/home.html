@@ -1,0 +1,21 @@
+{% extends "toolkit/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="center">
+  <h1>{% translate "What would you like to do today?" %}</h1>
+
+  <div class="choice-grid">
+    <a class="choice-card" href="{% url 'resident_feedback' %}">
+      <span class="choice-icon" aria-hidden="true">💬</span>
+      <span class="choice-title">
+        {% blocktranslate with tech=open_suggestion.technology.name %}Tell us how {{ tech }} is going{% endblocktranslate %}
+      </span>
+    </a>
+    <a class="choice-card" href="{% url 'resident_domains' %}">
+      <span class="choice-icon" aria-hidden="true">✨</span>
+      <span class="choice-title">{% translate "Talk about something new" %}</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

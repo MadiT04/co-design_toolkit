@@ -1,0 +1,47 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Social Support{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'toolkit/style.css' %}">
+</head>
+<body class="{% if request.session.resident_mode %}resident-mode{% endif %}">
+  <div class="blob blob-left" aria-hidden="true"></div>
+  <div class="blob blob-right" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M19 4C11 4 6 8.5 6 14.5c0 1.6.4 3 1 4.2L5 21l1.4 1 2-2.1A7 7 0 0 0 12 21c6 0 8-7 7-17zm-7 13.6c-.9 0-1.7-.2-2.4-.6 2-3.5 4.6-6 7.4-7.7-3.4 1-6.4 3.6-8.4 6.8A5 5 0 0 1 8 14.5C8 10 11.6 6.6 17 6.1c.4 6-1.4 11.5-5 11.5z"/></svg>
+      </span>
+      <span class="brand-name">Social Support</span>
+    </div>
+
+    <div class="topbar-right">
+      <form action="{% url 'set_language' %}" method="post" class="lang-toggle">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button name="language" value="en" class="{% if LANG == 'en' %}active{% endif %}">EN</button>
+        <button name="language" value="nl" class="{% if LANG == 'nl' %}active{% endif %}">NL</button>
+      </form>
+
+      {% if user.is_authenticated %}
+        {% if request.session.resident_mode %}
+          <a class="link-quiet" href="{% url 'resident_exit' %}">{% translate "Caregiver" %}</a>
+        {% else %}
+          <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="link-quiet">{% translate "Log out" %}</button>
+          </form>
+        {% endif %}
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

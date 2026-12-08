@@ -1,0 +1,20 @@
+{% extends "toolkit/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="card card-narrow center">
+  <h1>{% translate "Caregiver" %}</h1>
+  <p class="muted">{% translate "Enter your password to take the screen back." %}</p>
+
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {% if form.password.errors %}<p class="error">{{ form.password.errors.0 }}</p>{% endif %}
+    <label class="field">
+      <span class="field-icon" aria-hidden="true">🔒</span>
+      <input type="password" name="password" placeholder="{% translate 'Password' %}" autocomplete="current-password" autofocus required>
+    </label>
+    <button class="btn btn-primary btn-wide">{% translate "Continue" %}</button>
+  </form>
+  <a class="link-quiet" href="{% url 'resident_home' %}">{% translate "Cancel" %}</a>
+</section>
+{% endblock %}

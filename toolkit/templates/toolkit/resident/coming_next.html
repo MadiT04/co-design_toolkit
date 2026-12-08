@@ -1,0 +1,10 @@
+{% extends "toolkit/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="card card-narrow center">
+  <h1>{{ what }}</h1>
+  <p class="muted">{% translate "This screen is built in the next step." %}</p>
+  <a class="btn btn-secondary" href="{% url 'resident_home' %}">{% translate "Back" %}</a>
+</section>
+{% endblock %}

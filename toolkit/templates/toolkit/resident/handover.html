@@ -1,0 +1,11 @@
+{% extends "toolkit/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="center hero">
+  <div class="wave" aria-hidden="true">👋</div>
+  <h1>{% blocktranslate with name=session.resident.display_name %}Hi {{ name }}!{% endblocktranslate %}</h1>
+  <p class="lead">{% translate "This screen is yours now. Tap start when you are ready." %}</p>
+  <a class="btn btn-primary btn-big" href="{% url 'resident_home' %}">{% translate "Start" %}</a>
+</section>
+{% endblock %}
